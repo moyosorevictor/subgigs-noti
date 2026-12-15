@@ -703,8 +703,16 @@
                 markEntered(campaignId);
                 return;
             }
+            if (isEntered == null) {
+                alertNextCheck.set(campaignId, Date.now() + 3000);
+                return;
+            }
             if (alertSentThisOpen.has(campaignId) || !spotCounts.has(campaignId) || alreadyHandled(campaignId)) return;
-
+            const stillLeft = await spotsLeft(campaignId);
+            if (!(stillLeft > 0)) {
+                alertNextCheck.set(campaignId, Date.now() + CONFIG.alertRecheckMs);
+                return;
+            }
             alertSentThisOpen.add(campaignId);
             alertLastSent.set(campaignId, Date.now());
             const lines = [`${location.origin}/campaigns/${campaignId}`];
