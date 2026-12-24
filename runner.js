@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { saveSpot } = require('./saver');
 
 const SITE = (process.env.SITE_URL || 'https://subsgigs-alpha.vercel.app').replace(/\/+$/, '');
 const HOST = new URL(SITE).hostname;
@@ -136,6 +137,8 @@ function onNotify(title, text) {
   if (/^spots available/i.test(title)) {
     stats.alerts += 1;
     stats.lastAlert = Date.now();
+    saveSpot(() => context, title, text, telegram, telegramPhoto);
+    return;
   }
   if (TG_VERBOSE || TELEGRAM_TITLES.some((re) => re.test(title))) telegram(`${title}\n${text}`);
 }
