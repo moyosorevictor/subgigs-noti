@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { saveSpot } = require('./saver');
+const { saveSpot } = require('./saverb');
 
 const SITE = (process.env.SITE_URL || 'https://subsgigs-alpha.vercel.app').replace(/\/+$/, '');
 const HOST = new URL(SITE).hostname;
@@ -162,7 +162,7 @@ function buildInitScript() {
   return (
     '(() => {\n' +
     '  const ENV = ' + env + ';\n' +
-    '  if (location.hostname !== ENV.host || window.top !== window) return;\n' +
+    '  if (location.hostname !== ENV.host || location.hash === "#saver" || window.top !== window) return;\n' +
     '\n' +
     '  const GM_getValue = (key, fallback) => {\n' +
     '    if (key === "sg_user" && ENV.user) return ENV.user;\n' +
